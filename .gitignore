@@ -1,0 +1,8 @@
+# No build output
+
+# OS
+.DS_Store
+Thumbs.db
+
+# If you choose to add a local config file later
+config.js

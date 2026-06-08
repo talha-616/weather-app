@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A modern, responsive weather app powered by OpenWeatherMap." />
+    <title>Weather App</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true"></div>
+
+    <main class="app" id="app">
+      <header class="header">
+        <div class="brand">
+          <h1 class="title">Weather</h1>
+          <p class="subtitle">Real-time conditions with dynamic themes</p>
+        </div>
+      </header>
+
+      <section class="card" aria-label="Search">
+        <form class="search" id="searchForm" autocomplete="off">
+          <label class="sr-only" for="cityInput">City</label>
+          <input
+            class="search-input"
+            id="cityInput"
+            name="city"
+            type="text"
+            inputmode="search"
+            placeholder="Search by city (e.g., London)"
+            aria-label="Search weather by city"
+            required
+          />
+          <button class="primary" type="submit">Search</button>
+          <button class="secondary" id="useLocationBtn" type="button" title="Use my location">
+            Use location
+          </button>
+        </form>
+
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="card" id="weatherCard" aria-label="Weather" hidden>
+        <div class="weather-top">
+          <div>
+            <p class="location" id="locationName">—</p>
+            <p class="condition" id="conditionText">—</p>
+          </div>
+
+          <div class="temp-wrap">
+            <img class="weather-icon" id="weatherIcon" alt="" />
+            <p class="temp" id="temp">—</p>
+          </div>
+        </div>
+
+        <div class="metrics">
+          <div class="metric">
+            <p class="metric-label">Humidity</p>
+            <p class="metric-value" id="humidity">—</p>
+          </div>
+          <div class="metric">
+            <p class="metric-label">Wind</p>
+            <p class="metric-value" id="wind">—</p>
+          </div>
+          <div class="metric">
+            <p class="metric-label">Feels like</p>
+            <p class="metric-value" id="feelsLike">—</p>
+          </div>
+          <div class="metric">
+            <p class="metric-label">Visibility</p>
+            <p class="metric-value" id="visibility">—</p>
+          </div>
+        </div>
+
+        <div class="meta" id="metaLine">—</div>
+      </section>
+
+      <footer class="footer">
+        <p>
+          Project by <a href="https://talhamunawar.me" target="_blank" rel="noreferrer">Talha Munawar</a>
+        </p>
+      </footer>
+
+    </main>
+
+    <script src="config.js"></script>
+    <script src="app.js" defer></script>
+  </body>
+</html>
